@@ -1,0 +1,310 @@
+/* ===== Tema oscuro moderno ===== */
+:root {
+    --bg: #213141;
+    --panel: #7a7a7a;
+    --card: #444446;
+    --accent: #3f66d3;
+    --accent-hover: #5784d8;
+    --danger: #ff4d4d;
+    --warning: #f36412;
+    --text: #ececec;
+    --muted: #9e9e9e;
+    --border: #2e2e33;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', 'Segoe UI Web (Group)', system-ui, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    background: var(--panel);
+    padding: 2.5rem;
+    border-radius: 18px;
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.55);
+}
+
+/* ===== HEADERS Y BOTÓN DE SALIDA ===== */
+.header-app {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.title-group { display: flex; flex-direction: column; }
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+    background: linear-gradient(to bottom, #ec2400, #7909d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.3s ease;
+}
+
+h1:hover { transform: scale(1.02) perspective(1px); }
+
+/* Contador de tareas */
+.task-count {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    animation: pulseBadge 2.2s ease-in-out infinite;
+}
+
+@keyframes pulseBadge {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(109, 96, 143, 0.45); }
+    50%      { box-shadow: 0 0 0 6px rgba(27, 37, 70, 0.15); }
+}
+
+.logout-btn {
+    background: #333;
+    color: var(--muted);
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.logout-btn:hover {
+    background: var(--danger);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* ===== MENSAJE DE ESTADO ===== */
+.status-msg {
+    display: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin: 0 0 16px;
+    font-size: 0.88rem;
+    border: 1px solid transparent;
+    animation: fadeIn 0.2s ease;
+}
+
+.status-msg.status-visible { display: block; }
+
+.status-msg:not(.status-error) {
+    background: rgba(0, 173, 181, 0.12);
+    color: #d903ec;
+    border-color: rgba(0, 173, 181, 0.3);
+}
+
+.status-msg.status-error {
+    background: rgba(255, 77, 77, 0.14);
+    color: #ff8a8a;
+    border-color: rgba(255, 77, 77, 0.35);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ESTADO VACÍO ===== */
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    font-style: italic;
+    padding: 28px 12px;
+    margin: 0;
+}
+
+/* ===== FORMULARIOS ===== */
+form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+
+input, textarea, button {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 1rem;
+}
+
+input, textarea {
+    background: var(--border);
+    border: 2px solid transparent;
+    color: var(--text);
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    background: #252528;
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(0, 173, 181, 0.25);
+    transform: translateX(4px);
+}
+
+textarea { resize: vertical; min-height: 90px; }
+
+.datetime-container { display: flex; gap: 10px; }
+
+#auth-error {
+    display: none;
+    color: var(--danger);
+    font-size: 0.85rem;
+}
+
+#auth-error.auth-error-visible { display: block; }
+
+button {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+button:hover { background: var(--accent-hover); transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+
+#submit-btn:hover, #auth-submit:hover {
+    box-shadow: 0 5px 15px rgba(0, 42, 181, 0.4);
+}
+
+#submit-btn.edit-mode { background: var(--warning); }
+#submit-btn.edit-mode:hover { background: #ff0000e8; }
+
+#auth-toggle {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+#auth-toggle span {
+    color: var(--accent);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* ===== TARJETAS ===== */
+.task-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    border-left: 6px solid var(--accent);
+    box-shadow: 5px 5px 15px rgba(73, 72, 72, 0.3);
+    transition: all 0.3s ease;
+    animation: taskSlideIn 0.4s ease forwards;
+}
+
+@keyframes taskSlideIn {
+    from { opacity: 0; transform: translateX(-15px) scale(0.97); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+.task-card:nth-child(1)     { animation-delay: 0.03s; }
+.task-card:nth-child(2)     { animation-delay: 0.08s; }
+.task-card:nth-child(3)     { animation-delay: 0.13s; }
+.task-card:nth-child(4)     { animation-delay: 0.18s; }
+.task-card:nth-child(5)     { animation-delay: 0.23s; }
+.task-card:nth-child(n+6)   { animation-delay: 0.28s; }
+
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.task-card h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.15rem; }
+.task-card p { margin: 0; font-size: 1rem; color: var(--text); min-height: 24px; }
+.task-card .meta { font-size: 0.85rem; color: var(--muted); margin-top: 12px; font-style: italic; }
+
+/* ===== BOTONES DE ACCIÓN ===== */
+.actions { margin-top: 16px; display: flex; gap: 10px; }
+
+.actions button {
+    font-size: 0.8rem;
+    padding: 8px 15px;
+    border-radius: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.delete-btn { background: var(--danger); }
+.edit-btn { background: var(--warning); }
+
+.delete-btn:hover {
+    background: #f33e3e;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(255, 77, 77, 0.35);
+}
+
+.edit-btn:hover {
+    background: #f5ad42;
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(185, 161, 23, 0.301);
+}
+
+/* ===== TOKEN DE INPUTS ===== */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.8);
+    cursor: pointer;
+}
+
+/* ===== AUTENTICACIÓN ===== */
+#auth-container { animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+#auth-container h1 { animation: glowPulse 3s ease-in-out infinite; }
+#auth-container form input:nth-child(1) { animation: slideInInput 0.5s 0.3s both; }
+#auth-container form input:nth-child(2) { animation: slideInInput 0.5s 0.45s both; }
+#auth-container form button { animation: slideInInput 0.5s 0.6s both; }
+#auth-toggle { animation: fadeInUp 0.5s 0.7s both; }
+
+.flip-animate { animation: flipIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.app-enter { animation: fadeInApp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeInApp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes flipIn {
+    0% { transform: perspective(600px) rotateX(-15deg); opacity: 0; }
+    100% { transform: perspective(600px) rotateX(0deg); opacity: 1; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 173, 181, 0.4)); }
+    50%      { filter: drop-shadow(0 0 20px rgba(252, 24, 24, 0.7)); }
+}
+
+@keyframes slideInInput {
+    from { opacity: 0; transform: translateX(-20px); }
+    to   { opacity: 1; transform: translateX(0); }
+}

@@ -1,0 +1,10 @@
+{
+  "hosting": {
+    "public": "lista de tareas",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
